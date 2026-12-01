@@ -1,0 +1,113 @@
+# LLMRouter Provider & Model Catalog
+# Models with provider_type: "offline_sim" run deterministically in-process with zero API keys
+# and are labeled as simulated demo endpoints. Enable external/local providers by setting API keys
+# or running Ollama/vLLM locally.
+
+routing:
+  default_strategy: "balanced"
+  fallback_enabled: true
+  max_retries_per_provider: 2
+  base_backoff_seconds: 0.05
+  max_backoff_seconds: 1.0
+  request_timeout_seconds: 30.0
+
+circuit_breaker:
+  failure_threshold: 3
+  recovery_timeout_seconds: 15.0
+  half_open_max_calls: 1
+
+providers:
+  - id: "sim-fast"
+    display_name: "OfflineSim Flash (Demo)"
+    provider_type: "offline_sim"
+    model_name: "sim-fast"
+    tier: "fast"
+    quality_score: 0.72
+    base_latency_ms: 45.0
+    input_cost_per_1m: 0.10
+    output_cost_per_1m: 0.30
+    max_context_tokens: 32768
+    supports_tools: true
+    supports_json: true
+    enabled: true
+    priority: 1
+
+  - id: "sim-balanced"
+    display_name: "OfflineSim Pro (Demo)"
+    provider_type: "offline_sim"
+    model_name: "sim-balanced"
+    tier: "balanced"
+    quality_score: 0.86
+    base_latency_ms: 110.0
+    input_cost_per_1m: 0.80
+    output_cost_per_1m: 2.40
+    max_context_tokens: 128000
+    supports_tools: true
+    supports_json: true
+    enabled: true
+    priority: 2
+
+  - id: "sim-reasoning"
+    display_name: "OfflineSim Reasoner (Demo)"
+    provider_type: "offline_sim"
+    model_name: "sim-reasoning"
+    tier: "reasoning"
+    quality_score: 0.96
+    base_latency_ms: 210.0
+    input_cost_per_1m: 3.00
+    output_cost_per_1m: 12.00
+    max_context_tokens: 200000
+    supports_tools: true
+    supports_json: true
+    enabled: true
+    priority: 3
+
+  - id: "ollama-local"
+    display_name: "Ollama Local (Llama 3.2)"
+    provider_type: "openai_compatible"
+    base_url: "http://localhost:11434/v1"
+    model_name: "llama3.2"
+    tier: "fast"
+    quality_score: 0.76
+    base_latency_ms: 180.0
+    input_cost_per_1m: 0.00
+    output_cost_per_1m: 0.00
+    max_context_tokens: 32768
+    supports_tools: true
+    supports_json: true
+    enabled: false
+    priority: 4
+
+  - id: "openai-gpt4o-mini"
+    display_name: "OpenAI GPT-4o Mini"
+    provider_type: "openai_compatible"
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    model_name: "gpt-4o-mini"
+    tier: "fast"
+    quality_score: 0.84
+    base_latency_ms: 350.0
+    input_cost_per_1m: 0.15
+    output_cost_per_1m: 0.60
+    max_context_tokens: 128000
+    supports_tools: true
+    supports_json: true
+    enabled: false
+    priority: 5
+
+  - id: "anthropic-sonnet"
+    display_name: "Anthropic Claude Sonnet"
+    provider_type: "anthropic"
+    base_url: "https://api.anthropic.com/v1"
+    api_key_env: "ANTHROPIC_API_KEY"
+    model_name: "claude-sonnet-4-20250514"
+    tier: "reasoning"
+    quality_score: 0.95
+    base_latency_ms: 620.0
+    input_cost_per_1m: 3.00
+    output_cost_per_1m: 15.00
+    max_context_tokens: 200000
+    supports_tools: true
+    supports_json: true
+    enabled: false
+    priority: 6
