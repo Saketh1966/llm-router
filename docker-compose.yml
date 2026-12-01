@@ -1,0 +1,22 @@
+services:
+  llmrouter:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      LLMROUTER_HOST: 0.0.0.0
+      LLMROUTER_PORT: 8000
+      LLMROUTER_DATABASE_URL: sqlite:///./data/llmrouter.db
+    volumes:
+      - llmrouter_data:/app/data
+      - ./configs:/app/configs:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  llmrouter_data:
