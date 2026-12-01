@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#131c2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" rx="16" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1152" height="192" rx="12" fill="none" stroke="#263147" stroke-width="1.5"/>
+  <circle cx="980" cy="120" r="64" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="980" cy="120" r="42" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="980" cy="120" r="10" fill="#22c55e"/>
+  <line x1="916" y1="120" x2="970" y2="120" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="990" y1="120" x2="1064" y2="85" stroke="#22c55e" stroke-width="2"/>
+  <line x1="990" y1="120" x2="1064" y2="155" stroke="#38bdf8" stroke-width="2"/>
+  <text x="64" y="96" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="800" fill="#e6edf7">LLMRouter</text>
+  <rect x="64" y="112" width="180" height="4" rx="2" fill="url(#accent)"/>
+  <text x="64" y="148" font-family="Inter, Segoe UI, sans-serif" font-size="20" fill="#94a3b8">Open-Source AI Model Gateway · Routing · Semantic Cache · Circuit Breakers</text>
+  <text x="64" y="182" font-family="JetBrains Mono, monospace" font-size="14" fill="#38bdf8">POST /v1/chat/completions  |  FastAPI · SQLAlchemy · Prometheus · React/TS</text>
+</svg>
